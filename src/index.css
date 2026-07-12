@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────
+   CSS VARIABLE THEMES — all values are real hex colors
+   so `var(--brand-500)` is a valid CSS color everywhere.
+────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* ── FOREST / ECO (default) ── */
+    --brand-50:  #f0fdf4;
+    --brand-100: #dcfce7;
+    --brand-200: #bbf7d0;
+    --brand-300: #86efac;
+    --brand-400: #4ade80;
+    --brand-500: #22c55e;
+    --brand-600: #16a34a;
+    --brand-700: #15803d;
+    --brand-800: #166534;
+    --brand-900: #14532d;
+
+    --accent-50:  #fffbeb;
+    --accent-100: #fef3c7;
+    --accent-200: #fde68a;
+    --accent-300: #fcd34d;
+    --accent-400: #fbbf24;
+    --accent-500: #f59e0b;
+    --accent-600: #d97706;
+    --accent-700: #b45309;
+    --accent-800: #92400e;
+    --accent-900: #78350f;
+
+    --shadow-color: rgba(34, 197, 94, 0.25);
+    --accent-shadow: rgba(245, 158, 11, 0.25);
+  }
+
+}
+
+  /* ── OCEAN BLUE ── */
+  .theme-ocean {
+    --brand-50:  #ecfeff;
+    --brand-100: #cffafe;
+    --brand-200: #a5f3fc;
+    --brand-300: #67e8f9;
+    --brand-400: #22d3ee;
+    --brand-500: #06b6d4;
+    --brand-600: #0891b2;
+    --brand-700: #0e7490;
+    --brand-800: #155e75;
+    --brand-900: #164e63;
+
+    --accent-50:  #fff7ed;
+    --accent-100: #ffedd5;
+    --accent-200: #fed7aa;
+    --accent-300: #fdba74;
+    --accent-400: #fb923c;
+    --accent-500: #f97316;
+    --accent-600: #ea580c;
+    --accent-700: #c2410c;
+    --accent-800: #9a3412;
+    --accent-900: #7c2d12;
+
+    --shadow-color: rgba(6, 182, 212, 0.25);
+    --accent-shadow: rgba(249, 115, 22, 0.25);
+  }
+
+  /* ── SUNSHINE / HUMANITARIAN ── */
+  .theme-sunshine {
+    --brand-50:  #fff7ed;
+    --brand-100: #ffedd5;
+    --brand-200: #fed7aa;
+    --brand-300: #fdba74;
+    --brand-400: #fb923c;
+    --brand-500: #f97316;
+    --brand-600: #ea580c;
+    --brand-700: #c2410c;
+    --brand-800: #9a3412;
+    --brand-900: #7c2d12;
+
+    --accent-50:  #fdf4ff;
+    --accent-100: #fae8ff;
+    --accent-200: #f5d0fe;
+    --accent-300: #f0abfc;
+    --accent-400: #e879f9;
+    --accent-500: #d946ef;
+    --accent-600: #c026d3;
+    --accent-700: #a21caf;
+    --accent-800: #86198f;
+    --accent-900: #701a75;
+
+    --shadow-color: rgba(249, 115, 22, 0.25);
+    --accent-shadow: rgba(217, 70, 239, 0.25);
+  }
+
+  /* ── ROYAL BLUE ── */
+  .theme-royal {
+    --brand-50:  #eff6ff;
+    --brand-100: #dbeafe;
+    --brand-200: #bfdbfe;
+    --brand-300: #93c5fd;
+    --brand-400: #60a5fa;
+    --brand-500: #3b82f6;
+    --brand-600: #2563eb;
+    --brand-700: #1d4ed8;
+    --brand-800: #1e40af;
+    --brand-900: #1e3a8a;
+
+    --accent-50:  #fdf4ff;
+    --accent-100: #fae8ff;
+    --accent-200: #f5d0fe;
+    --accent-300: #f0abfc;
+    --accent-400: #e879f9;
+    --accent-500: #d946ef;
+    --accent-600: #c026d3;
+    --accent-700: #a21caf;
+    --accent-800: #86198f;
+    --accent-900: #701a75;
+
+    --shadow-color: rgba(59, 130, 246, 0.25);
+    --accent-shadow: rgba(217, 70, 239, 0.25);
+  }
+
+  /* ── ROSE / ANIMAL ── */
+  .theme-rose {
+    --brand-50:  #fff1f2;
+    --brand-100: #ffe4e6;
+    --brand-200: #fecdd3;
+    --brand-300: #fda4af;
+    --brand-400: #fb7185;
+    --brand-500: #f43f5e;
+    --brand-600: #e11d48;
+    --brand-700: #be123c;
+    --brand-800: #9f1239;
+    --brand-900: #881337;
+
+    --accent-50:  #fff7ed;
+    --accent-100: #ffedd5;
+    --accent-200: #fed7aa;
+    --accent-300: #fdba74;
+    --accent-400: #fb923c;
+    --accent-500: #f97316;
+    --accent-600: #ea580c;
+    --accent-700: #c2410c;
+    --accent-800: #9a3412;
+    --accent-900: #7c2d12;
+
+    --shadow-color: rgba(244, 63, 94, 0.25);
+    --accent-shadow: rgba(249, 115, 22, 0.25);
+  }
+
+/* ──────────────────────────────────────────────────────────────
+   GLOBAL BASE STYLES
+────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--brand-500);
+    color: #ffffff;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   CUSTOM UTILITIES
+────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-dark {
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Brand gradient text */
+  .text-brand-gradient {
+    background: linear-gradient(135deg, var(--brand-400), var(--brand-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section hover ring */
+  .section-editable {
+    position: relative;
+    transition: outline 0.2s ease;
+  }
+  .section-editable:hover {
+    outline: 2px dashed var(--brand-500);
+    outline-offset: -2px;
+    cursor: pointer;
+  }
+
+  /* Thin scrollbar */
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 99px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* Premium Buttons */
+  .btn-brand {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px var(--shadow-color);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .btn-brand:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+    opacity: 0.95;
+  }
+
+  .btn-accent {
+    background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px var(--accent-shadow);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .btn-accent:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 20px var(--accent-shadow);
+    opacity: 0.95;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--brand-600) !important;
+    border: 2px solid var(--brand-200);
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    background: var(--brand-50);
+    border-color: var(--brand-400);
+    color: var(--brand-700) !important;
+    transform: translateY(-1.5px);
+  }
+  .dark .btn-outline {
+    color: var(--brand-400) !important;
+    border-color: var(--brand-800);
+  }
+  .dark .btn-outline:hover {
+    background: var(--brand-900)/20;
+    border-color: var(--brand-600);
+    color: var(--brand-300) !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   RANGE INPUT RESET
+────────────────────────────────────────────────────────────── */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0; height: 0;
+}
+input[type=range]::-moz-range-thumb {
+  width: 0; height: 0;
+  border: none;
+  background: transparent;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   ANIMATED GRADIENT BG for Landing
+────────────────────────────────────────────────────────────── */
+.hero-gradient-animated {
+  background: linear-gradient(
+    135deg,
+    #020617 0%,
+    #0f172a 25%,
+    #020617 50%,
+    #0c1a2e 75%,
+    #020617 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
